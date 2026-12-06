@@ -99,6 +99,17 @@ h1{font-size:clamp(2.3rem,7.4vw,4.3rem);margin-bottom:18px}
 .tarjeta:hover .brillo{transform:translateX(120%);transition:transform .9s}
 /* POR QUE */
 .porque{display:grid;gap:16px}
+.deco{display:grid;gap:0;border-radius:30px;overflow:hidden}
+.deco figure{margin:0;position:relative;aspect-ratio:4/5;background:#0a2a33}
+.deco figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.deco .dt{padding:26px 22px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.deco h2{margin:0;font-size:clamp(26px,6.4vw,38px);line-height:1.1}
+.deco p{margin:0;color:rgb(255 255 255/.82);line-height:1.55}
+.deco ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:9px}
+.deco li{display:flex;gap:10px;align-items:center;font-weight:600}
+.deco li::before{content:"✦";color:rgb(var(--acc-rgb))}
+.deco small{color:rgb(255 255 255/.65)}
+@media(min-width:760px){.deco{grid-template-columns:.8fr 1.2fr}.deco figure{aspect-ratio:auto;min-height:560px}.deco .dt{padding:44px}}
 @media(min-width:760px){.porque{grid-template-columns:repeat(3,1fr)}}
 .pq{padding:26px;border-radius:var(--r)}
 .pq b{font-size:2rem;display:block;margin-bottom:8px;filter:drop-shadow(0 0 10px rgb(var(--acc-rgb)/.6))}
@@ -260,6 +271,14 @@ const CASA = {
     {i:'🎱',t:'Mesa de pool',d:'Para el desafío de la noche.',img:'pool'},
     {i:'🔥',t:'Quincho con parrilla',d:'Parrilla, barra de granito y mesas con bancos de madera para comer todos juntos.',img:'quincho-mesa'}
   ],
+  decoracion: {
+    tag:'Decoración',
+    titulo:'Tu cumple, con', neon:'decoración de revista',
+    texto:'Armamos el rincón de tu festejo: arco de globos, panel redondo, cilindros y detalles a tu gusto. Vos elegís los colores y el tema.',
+    puntos:['Arco de globos en tus colores','Panel redondo con tu cartel','Mesa de dulces y torta','Fotos que se lucen en el cumple'],
+    nota:'Consultá por la decoración al reservar.',
+    img:'decoracion', alt:'Decoración de cumpleaños con arco de globos azules y plateados y panel redondo'
+  },
   porque: [
     {i:'🎯',t:'Todo en un solo lugar',d:'Comer, jugar y refrescarse sin moverse. Tu evento no se corta.'},
     {i:'☂️',t:'Techado y al aire libre',d:'Quincho y rincones con techo, más patio y piscina para disfrutar.'},
@@ -354,6 +373,17 @@ function render(){
   <section><div class="wrap"><div class="porque">
     ${CASA.porque.map(p=>`<div class="pq glass rv"><b>${p.i}</b><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div>`).join('')}
   </div></div></section>
+
+  <section id="decoracion"><div class="wrap">
+    <article class="deco glass rv">
+      <figure><img ${SET(CASA.decoracion.img,'(min-width:760px) 40vw, 92vw')} alt="${esc(CASA.decoracion.alt)}" loading="lazy"></figure>
+      <div class="dt"><span class="tag">${esc(CASA.decoracion.tag)}</span>
+        <h2>${esc(CASA.decoracion.titulo)} <span class="neon">${esc(CASA.decoracion.neon)}</span></h2>
+        <p>${esc(CASA.decoracion.texto)}</p>
+        <ul>${CASA.decoracion.puntos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <small>${esc(CASA.decoracion.nota)}</small></div>
+    </article>
+  </div></section>
 
   <section id="recorrido"><div class="wrap reco">
     <div class="tel rv" id="tel">
