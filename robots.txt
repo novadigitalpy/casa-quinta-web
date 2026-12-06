@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://novadigitalpy.github.io/casa-quinta-web/sitemap.xml
